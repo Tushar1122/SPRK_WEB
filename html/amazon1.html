@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon.in - Basic Structure</title>
+  <!-- Basic styling for demonstration (not required for structure) -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      background-color: #eaeded;
+    }
+
+    /* Header / Navbar */
+    .header {
+      background-color: #131921;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #febd69;
+      letter-spacing: -0.5px;
+    }
+    .search-bar {
+      flex: 1;
+      margin: 0 20px;
+      display: flex;
+      min-width: 200px;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      font-size: 1rem;
+    }
+    .search-bar button {
+      background-color: #febd69;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      align-items: center;
+    }
+
+    /* Sub-navigation */
+    .sub-nav {
+      background-color: #232f3e;
+      color: white;
+      padding: 8px 20px;
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .sub-nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Main content area */
+    .main-content {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Hero / Banner placeholder */
+    .hero-banner {
+      background: linear-gradient(135deg, #2a3f5e, #1b2a41);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    .hero-banner h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    /* Product grid */
+    .product-section {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .product-section h2 {
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+      color: #111;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: #f8f8f8;
+      border-radius: 6px;
+      padding: 15px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    .product-card img {
+      width: 100%;
+      height: auto;
+      max-height: 140px;
+      object-fit: contain;
+      background: #fff;
+      padding: 5px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .product-card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #0f1111;
+    }
+    .product-card .price {
+      font-weight: bold;
+      color: #b12704;
+      margin-bottom: 8px;
+    }
+    .product-card .rating {
+      color: #ffa41c;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .btn-add {
+      background-color: #ffd814;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #232f3e;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+    .footer a {
+      color: #ddd;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .search-bar {
+        width: 100%;
+        margin: 0;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-around;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="logo">amazon.in</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search Amazon.in">
+      <button>🔍</button>
+    </div>
+    <div class="nav-links">
+      <span>🇮🇳 EN</span>
+      <span>Hello, sign in</span>
+      <span>Returns & Orders</span>
+      <span>🛒 Cart</span>
+    </div>
+  </header>
+
+  <!-- ================= SUB-NAVIGATION ================= -->
+  <nav class="sub-nav">
+    <a href="#">All</a>
+    <a href="#">Mobiles</a>
+    <a href="#">Fashion</a>
+    <a href="#">Electronics</a>
+    <a href="#">Home & Kitchen</a>
+    <a href="#">Beauty</a>
+    <a href="#">Books</a>
+    <a href="#">Today's Deals</a>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+
+    <!-- Hero banner placeholder -->
+    <section class="hero-banner">
+      <h1>Welcome to Amazon.in</h1>
+      <p>Shop millions of products with fast delivery</p>
+    </section>
+
+    <!-- Product section 1: Deals of the day -->
+    <section class="product-section">
+      <h2>Deals of the Day</h2>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <img src="https://via.placeholder.com/150" alt="Product 1">
+          <h4>Smartphone 5G (128GB)</h4>
+          <div class="rating">★★★★☆</div>
+          <div class="price">₹14,999</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+          <img src="https://via.placeholder.com/150" alt="Product 2">
+          <h4>Wireless Earbuds</h4>
+          <div class="rating">★★★★★</div>
+          <div class="price">₹1,299</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+          <img src="https://via.placeholder.com/150" alt="Product 3">
+          <h4>Smartwatch</h4>
+          <div class="rating">★★★☆☆</div>
+          <div class="price">₹2,499</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card">
+          <img src="https://via.placeholder.com/150" alt="Product 4">
+          <h4>Laptop Backpack</h4>
+          <div class="rating">★★★★☆</div>
+          <div class="price">₹899</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product section 2: Recommended for you -->
+    <section class="product-section">
+      <h2>Recommended for You</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://via.placeholder.com/150" alt="Product 5">
+          <h4>Bluetooth Speaker</h4>
+          <div class="rating">★★★★☆</div>
+          <div class="price">₹1,999</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="https://via.placeholder.com/150" alt="Product 6">
+          <h4>Coffee Maker</h4>
+          <div class="rating">★★★★★</div>
+          <div class="price">₹3,499</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="https://via.placeholder.com/150" alt="Product 7">
+          <h4>Running Shoes</h4>
+          <div class="rating">★★★★☆</div>
+          <div class="price">₹2,199</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="https://via.placeholder.com/150" alt="Product 8">
+          <h4>Yoga Mat</h4>
+          <div class="rating">★★★☆☆</div>
+          <div class="price">₹599</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p>© 2025 Amazon.in — Basic HTML structure for demonstration</p>
+    <p style="margin-top: 10px;">
+      <a href="#">About Us</a> |
+      <a href="#">Careers</a> |
+      <a href="#">Help</a> |
+      <a href="#">Privacy Policy</a>
+    </p>
+  </footer>
+
+</body>
+</html>
