@@ -1,76 +1,130 @@
 
-create database service_request_db;
 
-use service_request_db;
+use school;
 
-create table employees(
-employee_id int primary key,
-employee_name varchar(100) NOT NULL,
-department varchar(100) NOT NULL
-);
+show tables;
 
-create table service_requests(
-request_id int auto_increment primary key,
-employee_id int not null,
-title varchar(200) not null,
-description text not null,
-category varchar(50) not null,
-priority ENUM('Low','Medium','High','Critical') not null,
-status ENUM('Open','In Progress','Resolved','Closed') DEFAULT 'Open',
-assigned_to VARCHAR(100),
-created_at DATETIME DEFAULT current_timestamp,
-constraint fk_employee
-foreign key(employee_id)
-references employees(employee_id)
-);
+select * from products;
+select * from students;
 
-desc employees;
-desc service_requests;
+select * from students
+order by maths desc
+limit 7;
 
-insert into employees
-(employee_id,employee_name,department)
-values
-(101,'Rahul','IT'),
-(102,'Amit','HR'),
-(103,'Priya','Finance');
+select * from students
+where maths >= 35;
 
-select * from employees;
+select * from students
+where maths >= 90;
 
-insert into service_requests
-(employee_id,title,description,category,priority,assigned_to)
-values
-(101,'Laptop not working',
-'Laptop is not starting',
-'Hardware','High','Support Rahul'),
-(101,'Software installation',
-'Need Eclipse installation',
-'Software','Medium','Support Amit'),
-(102,'Internet issue',
-'Internet connection is slow',
-'Network','Critical','Support Priya');
+select * from students
+where address = 'Pune';
 
-select * from employees;
+select * from students
+where address = '';
 
-insert into employees
-(employee_id,employee_name,department)
-values
-(104,'Tushar','IT');
+select * from information_schema.tables
+where table_name = "Students";
 
-select * from service_requests;
+select * from students
+where english >= 85
+and maths >= 85 and science >= 85;
 
-insert into service_requests
-(employee_id,title,description,category,priority,assigned_to)
-values
-(104,'Server Problem',
-'Setver is not working',
-'Software','High','Support Vivek');
+select * from students
+where english >= 65 
+or maths >= 75;
 
-insert into service_requests
-(employee_id,title,description,category,priority,status,assigned_to)
-values
-(103,'MS World Problem',
-'MS is not working',
-'Software','High','Resolved','Support Vivek');
+select * from students
+where standard = 3 or standard = 8
+or standard = 5;
+
+select * from students
+where standard in(3,5,8);
+
+select * from students
+where standard not in(3,5,8);
+
+select * from students
+where standard <> 3 and standard <> 5 and standard <> 8;
+
+select * from students
+where maths >= 56 and maths <= 64;
+
+select * from students
+where address = "Pune" and standard = 4;
+
+select * from students
+where standard = 4 and division = 'B';
+
+select * from students
+where (standard = 3 and division = 'C')
+or
+(standard = 9 and division = 'B');
+
+
+select * from students
+where DOB >= '2005-01-01' and standard = 9 and division = 'B'
+or
+DOB <= '2005-01-01' and standard = 8 and division = 'C';
+
+select * from students
+where sname like 'A%';
+
+select * from students
+where sname like 'A_T%';
+
+select * from students
+where sname like '%OO%';
+
+select * from students
+where sname like '%A%A%A%';
+
+select sname,english,maths,science,
+english +maths + science from students;
+
+select sname as Student_Name,english,maths,science,
+english +maths + science as total from students;
+
+select sname as Student_Name,english,maths,science,
+english +maths + science as total from students
+where total >= 200;
+
+select sname as Student_Name,english,maths,science,
+english +maths + science as total from students
+where english + maths + science >= 200;
+
+select sname as Student_name, english, maths,science,
+english + maths + science as total,
+((english + maths + science)/300) * 100 as percentage from students
+where ((english + maths + science)/300) * 100 >= 80;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
